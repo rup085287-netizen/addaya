@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Explorer</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#333;
+      line-height:1.6;
+    }
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:#111;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+    }
+
+    nav h2{
+      color:#fff;
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin:0 10px;
+    }
+
+    header{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop')
+      center/cover no-repeat;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:#fff;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:#ff6b35;
+      color:#fff;
+      text-decoration:none;
+      border-radius:8px;
+      margin:5px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e85a2a;
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+      animation:fadeIn 1s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .price{
+      color:#ff6b35;
+      margin-top:10px;
+      font-size:22px;
+    }
+
+    .package-card{
+      background:#fff;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 5px 12px rgba(0,0,0,0.08);
+    }
+
+    .package-card ul{
+      list-style:none;
+      margin:20px 0;
+    }
+
+    .newsletter{
+      background:#222;
+      color:#fff;
+      padding:60px 20px;
+      border-radius:20px;
+      text-align:center;
+    }
+
+    .newsletter input{
+      padding:14px;
+      width:300px;
+      border:none;
+      border-radius:8px;
+      margin-top:20px;
+    }
+
+    footer{
+      background:#111;
+      color:#aaa;
+      text-align:center;
+      padding:30px;
+    }
+
+    .dark-mode{
+      background:#111;
+      color:#fff;
+    }
+
+    .dark-mode .card,
+    .dark-mode .package-card,
+    .dark-mode footer,
+    .dark-mode .newsletter{
+      background:#1b1b1b;
+      color:#fff;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+      }
+
+      .hero-content h1{
+        font-size:38px;
+      }
+
+      .hero-content p{
+        font-size:16px;
+      }
+
+      .btn{
+        display:block;
+        width:100%;
+      }
+
+      section{
+        padding:60px 5%;
+      }
+
+      .newsletter input{
+        width:100%;
+      }
+    }
+  </style>
+  <!-- SHARE BUTTON -->
+
+<div style="position:fixed;bottom:160px;right:20px;z-index:1000;">
+  <button onclick="shareWebsite()"
+  style="
+  background:#0077ff;
+  color:#fff;
+  padding:15px 20px;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:bold;">
+    Share Website
+  </button>
+</div>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <h2>Travel Explorer</h2>
+
+    <div>
+      <a href="#destinations">Destinations</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <header>
+    <div class="hero-content">
+      <h1>Explore The World</h1>
+
+      <p>
+        Discover amazing destinations and unforgettable adventures.
+      </p>
+
+      <a href="#destinations" class="btn">Explore</a>
+      <a href="#packages" class="btn">Packages</a>
+    </div>
+  </header>
+
+  <!-- DESTINATIONS -->
+
+  <section id="destinations">
+
+    <div class="section-title">
+      <h2>Popular Destinations</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Bali</h3>
+          <p>Tropical beaches and beautiful nightlife.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Swiss Alps</h3>
+          <p>Mountain views and adventure activities.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Tokyo</h3>
+          <p>Tradition meets modern technology.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOTELS -->
+
+  <section id="hotels">
+
+    <div class="section-title">
+      <h2>Top Hotels</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Ocean View Resort</h3>
+          <p>Luxury beach resort.</p>
+          <div class="price">$220/Night</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Mountain Paradise</h3>
+          <p>Beautiful mountain hotel.</p>
+          <div class="price">$180/Night</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>City Lights Hotel</h3>
+          <p>Modern city luxury hotel.</p>
+          <div class="price">$140/Night</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+
+  <section id="packages">
+
+    <div class="section-title">
+      <h2>Travel Packages</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="package-card">
+        <h3>Weekend Escape</h3>
+        <h1>$299</h1>
+
+        <ul>
+          <li>2 Nights Hotel</li>
+          <li>Breakfast</li>
+          <li>City Tour</li>
+        </ul>
+
+        <a href="#" class="btn">Book</a>
+      </div>
+
+      <div class="package-card">
+        <h3>Adventure Trip</h3>
+        <h1>$799</h1>
+
+        <ul>
+          <li>5 Nights Stay</li>
+          <li>Trekking</li>
+          <li>Pickup</li>
+        </ul>
+
+        <a href="#" class="btn">Book</a>
+      </div>
+
+      <div class="package-card">
+        <h3>Luxury Vacation</h3>
+        <h1>$1499</h1>
+
+        <ul>
+          <li>7 Nights Resort</li>
+          <li>Private Guide</li>
+          <li>All Inclusive</li>
+        </ul>
+
+        <a href="#" class="btn">Book</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Gallery</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Book Your Trip</h2>
+    </div>
+
+    <div style="background:#fff;padding:40px;border-radius:15px;max-width:700px;margin:auto;">
+
+      <input type="text" placeholder="Your Name"
+      style="width:100%;padding:15px;margin:10px 0;">
+
+      <input type="email" placeholder="Your Email"
+      style="width:100%;padding:15px;margin:10px 0;">
+
+      <input type="date"
+      style="width:100%;padding:15px;margin:10px 0;">
+
+      <button class="btn" style="width:100%;border:none;">
+        Book Now
+      </button>
+
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Login / Signup</h2>
+    </div>
+
+    <div style="background:#fff;padding:40px;border-radius:15px;max-width:500px;margin:auto;">
+
+      <input type="email" placeholder="Email"
+      style="width:100%;padding:15px;margin:10px 0;">
+
+      <input type="password" placeholder="Password"
+      style="width:100%;padding:15px;margin:10px 0;">
+
+      <button class="btn" style="width:100%;border:none;">
+        Login
+      </button>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">  
+
+    <div class="section-title">
+      <h2>Contact & Location</h2>
+       <p style="margin-top:10px; font-size:18px; color:#ff6b35;">
+        Mobile: +91 6290106790
+        </p>
+    </div>
+
+    <iframe
+      src="https://maps.google.com/maps?q=kolkata&t=&z=10&ie=UTF8&iwloc=&output=embed"
+      width="100%"
+      height="350"
+      style="border:0;border-radius:15px;">
+    </iframe>
+
+  </section>
+
+  <!-- NEWSLETTER -->
+
+  <section>
+
+    <div class="newsletter">
+      <h2>Subscribe For Updates</h2>
+
+      <p>Get latest travel offers and tips.</p>
+
+      <input type="email" placeholder="Enter Email">
+
+      <br><br>
+
+      <a href="#" class="btn">Subscribe</a>
+    </div>
+  </section>
+
+  <!-- WHATSAPP -->
+
+  <div style="position:fixed;bottom:20px;right:20px;z-index:1000;">
+    <a href="https://wa.me/91 6290106790"
+    target="_blank"
+    style="
+    background:#25D366;
+    color:#fff;
+    padding:15px 20px;
+    border-radius:50px;
+    text-decoration:none;">
+      WhatsApp
+    </a>
+  </div>
+
+  <!-- DARK MODE -->
+
+  <button onclick="toggleDarkMode()"
+  style="
+  position:fixed;
+  bottom:90px;
+  right:20px;
+  padding:12px 18px;
+  border:none;
+  border-radius:50px;
+  background:#111;
+  color:#fff;
+  cursor:pointer;">
+    Dark Mode
+  </button>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>© 2026 Travel Explorer</p>
+
+    <br>
+
+    <a href="https://www.facebook.com/share/1LXVdfLTeb/"
+    target="_blank"
+    class="btn">
+      Facebook Page
+    </a>
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+    function toggleDarkMode(){
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+
+</body>
+</html>
